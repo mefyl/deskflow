@@ -1903,11 +1903,6 @@ void XWindowsComputer::refreshKeyboard(XEvent *event)
     }
   }
 
-  // a later key up after the refresh doesn't properly release modifiers
-  if (!m_isPrimary) {
-    m_keyState->fakeAllKeysUp();
-  }
-
   // keyboard mapping changed
 #if HAVE_XKB_EXTENSION
   if (m_xkb && event->type == m_xkbEventBase) {
@@ -1919,7 +1914,10 @@ void XWindowsComputer::refreshKeyboard(XEvent *event)
   }
 #endif
     m_keyState->updateKeyMap();
-  m_keyState->updateKeyState();
+
+  if (m_isPrimary) {
+    m_keyState->updateKeyState();
+  }
 }
 
 //

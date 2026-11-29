@@ -22,6 +22,11 @@ void PlatformComputer::updateKeyMap()
 
 void PlatformComputer::updateKeyState()
 {
+  if (!isPrimary()) {
+    updateButtons();
+    return;
+  }
+
   getKeyState()->updateKeyState();
   updateButtons();
 }
